@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ID Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Entrenamiento local de estilo</p>
+          <h1>ID Tracker</h1>
+          <p class="lead">
+            Entrena perfiles con textos reales y detecta quien pudo escribir un
+            tweet. Todo local, listo para luego desplegar en web privada.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-stat">
+            <span class="label">Datos cargados</span>
+            <span id="sampleCount" class="value">0</span>
+          </div>
+          <div class="hero-stat">
+            <span class="label">Perfiles</span>
+            <span id="profileCount" class="value">0</span>
+          </div>
+          <div class="hero-stat">
+            <span class="label">Modelo</span>
+            <span id="modelStatus" class="value">Sin entrenar</span>
+          </div>
+          <button id="refreshButton" class="ghost">Actualizar</button>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card" id="uploadCard">
+          <h2>Cargar datos</h2>
+          <p class="muted">
+            Sube un archivo de texto por perfil. Para WhatsApp puedes filtrar por
+            autor o dejarlo en blanco para crear perfiles automaticos.
+          </p>
+          <form id="uploadForm">
+            <label>
+              Formato
+              <select id="formatSelect">
+                <option value="plain">Texto plano</option>
+                <option value="whatsapp">WhatsApp</option>
+              </select>
+            </label>
+            <label>
+              Perfil objetivo
+              <input id="profileInput" type="text" placeholder="Ej: maria_g" />
+            </label>
+            <label>
+              Autor en chat (opcional)
+              <input id="authorInput" type="text" placeholder="Ej: Maria" />
+            </label>
+            <label>
+              Archivo
+              <input id="fileInput" type="file" accept=".txt" required />
+            </label>
+            <button type="submit">Subir y guardar</button>
+          </form>
+          <div id="uploadStatus" class="status"></div>
+        </section>
+
+        <section class="card" id="trainCard">
+          <h2>Entrenar modelo</h2>
+          <p class="muted">
+            Usa todos los mensajes cargados para entrenar. Si hay suficientes datos,
+            se calcula una metrica de prueba rapida.
+          </p>
+          <button id="trainButton">Entrenar ahora</button>
+          <div id="trainStatus" class="status"></div>
+        </section>
+
+        <section class="card" id="predictCard">
+          <h2>Prediccion</h2>
+          <p class="muted">
+            Pega el texto de un tweet y obtiene los perfiles mas probables.
+          </p>
+          <form id="predictForm">
+            <label>
+              Texto
+              <textarea id="predictText" rows="6" placeholder="Escribe o pega un tweet"></textarea>
+            </label>
+            <label class="inline">
+              Top K
+              <input id="topKInput" type="number" min="1" max="10" value="3" />
+            </label>
+            <button type="submit">Analizar</button>
+          </form>
+          <div id="predictStatus" class="status"></div>
+        </section>
+
+        <section class="card" id="profilesCard">
+          <h2>Perfiles cargados</h2>
+          <div id="profilesList" class="profiles"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>Usa solo datos con consentimiento explicito.</p>
+      </footer>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
